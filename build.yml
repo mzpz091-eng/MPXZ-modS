@@ -1,0 +1,30 @@
+name: Construire le mod MPXZ
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Construire
+        run: |
+          set -o pipefail
+          unzip -o -q MPXZ_sources.zip
+          cd MPXZ
+          bash gradlew build --stacktrace 2>&1 | tee ../journal.txt
+      - name: Telecharger le JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: MPXZ-jar
+          path: MPXZ/build/libs/*.jar
+          if-no-files-found: error
+      - name: Telecharger le journal en cas d'erreur
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journal-erreur
+          path: journal.txt

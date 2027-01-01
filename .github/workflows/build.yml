@@ -13,7 +13,7 @@ jobs:
       - name: Construire
         run: |
           set -o pipefail
-          unzip -o -q MPXZ_sources.zip
+          unzip -o -q "MPXZ_sources (1).zip"
           cd MPXZ
           bash gradlew build --stacktrace 2>&1 | tee ../journal.txt
       - name: Telecharger le JAR

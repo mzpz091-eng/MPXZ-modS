@@ -13,7 +13,7 @@ jobs:
       - name: Construire
         run: |
           set -o pipefail
-          unzip -o -q "MPXZ_sources (1).zip"
+          unzip -o -q "$(for f in *.zip; do echo "$(unzip -p "$f" MPXZ/gradle.properties | grep ^mod_version=) $f"; done | sort -V | tail -1 | cut -d' ' -f2-)"
           cd MPXZ
           bash gradlew build --stacktrace 2>&1 | tee ../journal.txt
       - name: Telecharger le JAR
